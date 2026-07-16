@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "module": "commonjs", "target": "ES2021", "moduleResolution": "node",
+    "experimentalDecorators": true, "emitDecoratorMetadata": true,
+    "outDir": "dist", "baseUrl": ".", "esModuleInterop": true,
+    "strict": true, "strictPropertyInitialization": false,
+    "skipLibCheck": true, "sourceMap": true
+  },
+  "include": ["src/**/*", "prisma/seed.ts"]
+}

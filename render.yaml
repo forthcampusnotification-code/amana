@@ -1,0 +1,20 @@
+# Render Blueprint — deploys the AmanaFreight ERP API with one click.
+# In Render: New → Blueprint → pick this repository. Then fill the env values it asks for.
+services:
+  - type: web
+    name: amana-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node dist/main.js
+    envVars:
+      - key: DATABASE_URL     # mysql://avnadmin:PASSWORD@HOST:PORT/defaultdb  (from Aiven)
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SYNC
+        value: "true"
+      - key: JWT_KEY
+        generateValue: true   # Render creates a secure random secret for you
+      - key: CORS_ORIGIN
+        value: "*"            # change to your Netlify link after Part 4
